@@ -22,14 +22,17 @@
 #'
 #' @export
 getResultsDataModelSpecifications <- function() {
-  readr::local_edition(1)
-  pathToCsv <-
-    system.file("settings", "resultsDataModelSpecification.csv", package = utils::packageName())
-  resultsDataModelSpecifications <-
-    readr::read_csv(file = pathToCsv, col_types = readr::cols())
+  pathToYaml <-
+    system.file("settings", "resultsDataModelSpecification.yaml", package = utils::packageName())
 
-  colnames(resultsDataModelSpecifications) <- SqlRender::snakeCaseToCamelCase(colnames(resultsDataModelSpecifications))
-  return(resultsDataModelSpecifications)
+  if (!nzchar(pathToYaml)) {
+    stop(
+      "Could not find resultsDataModelSpecification.yaml in the CohortDiagnostics ",
+      "installation. Reinstall the package."
+    )
+  }
+
+  ResultModelManager::loadResultsDataModelSpecifications(pathToYaml)
 }
 
 #' Get a list of vocabulary table names
