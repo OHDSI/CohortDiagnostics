@@ -4,12 +4,12 @@
  -- 2. converts NULL time_ids in temporal_covariate to 0
  -- 3. Add a migrations table for supporting database migrations
 
-{DEFAULT @package_version = package_version}
+{DEFAULT @package_version = cd_package_version}
 {DEFAULT @migration = migration}
-{DEFAULT @temporal_covariate_value = temporal_covariate_value}
-{DEFAULT @temporal_covariate_value_dist = temporal_covariate_value_dist}
-{DEFAULT @temporal_covariate_value_dist = temporal_covariate_value_dist}
-{DEFAULT @incidence_rate = incidence_rate}
+{DEFAULT @temporal_covariate_value = cd_temporal_covariate_value}
+{DEFAULT @temporal_covariate_value_dist = cd_temporal_covariate_value_dist}
+{DEFAULT @temporal_covariate_value_dist = cd_temporal_covariate_value_dist}
+{DEFAULT @incidence_rate = cd_incidence_rate}
 {DEFAULT @table_prefix = ''}
 
 -- Create table indicating version number of ddl

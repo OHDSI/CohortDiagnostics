@@ -8,7 +8,7 @@ The objective is to preserve data integrity whilst also allowing changes to data
 
 For this reason migrations should only take place after a full backup of relevant databases/schemas.
 
-All new tables should still be listed in the file `inst/settings/resultsDataModelSpecification.csv` - this should always
+All new tables should still be listed in the file `inst/settings/resultsDataModelSpecification.yaml` - this should always
 be an up-to-date reference for the data model.
 
 ## Creating a new migration File

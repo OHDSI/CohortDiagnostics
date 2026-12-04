@@ -1,0 +1,1670 @@
+version: '1.0'
+namespace:
+  cd:
+    tables:
+      cohort:
+        columns:
+          - name: cohort_id
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: cohort id
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: cohort_name
+            type: varchar
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: cohort name
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: metadata
+            type: varchar
+            primary_key: no
+            nullable: yes
+            min_cell_count: no
+            empty_is_na: yes
+            description: meta data about the cohort
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: json
+            type: varchar
+            primary_key: no
+            nullable: yes
+            min_cell_count: no
+            empty_is_na: yes
+            description: circe json description
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: sql
+            type: varchar
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: sql derrived from circe description
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: subset_parent
+            type: bigint
+            primary_key: no
+            nullable: yes
+            min_cell_count: no
+            empty_is_na: yes
+            description: cohort subset parent id (some as if not a subset)
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: subset_definition_id
+            type: bigint
+            primary_key: no
+            nullable: yes
+            min_cell_count: no
+            empty_is_na: yes
+            description: subset cohort definition id
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: is_subset
+            type: int
+            primary_key: no
+            nullable: yes
+            min_cell_count: no
+            empty_is_na: yes
+            description: is the cohort a subset or not?
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+      subset_definition:
+        columns:
+          - name: subset_definition_id
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: subset cohort definition id
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: json
+            type: varchar
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: subset cohort definition json
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+      cohort_count:
+        columns:
+          - name: cohort_id
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: cohort id
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: cohort_entries
+            type: float
+            primary_key: no
+            nullable: no
+            min_cell_count: yes
+            empty_is_na: yes
+            description: number of entries in to cohort (an individual can be counted
+              multiple times)
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: cohort_subjects
+            type: float
+            primary_key: no
+            nullable: no
+            min_cell_count: yes
+            empty_is_na: yes
+            description: number of individuals in cohort
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: database_id
+            type: varchar
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: database identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+      cohort_inclusion:
+        columns:
+          - name: database_id
+            type: varchar
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: database identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: cohort_id
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: cohort id
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: rule_sequence
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: inclusion rule sequence used to determine rule
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: name
+            type: varchar
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: name of inclusion rule
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: description
+            type: varchar
+            primary_key: no
+            nullable: yes
+            min_cell_count: no
+            empty_is_na: yes
+            description: description of inclusion rule
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+      cohort_inc_result:
+        columns:
+          - name: database_id
+            type: varchar
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: database identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: cohort_id
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: cohort id
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: mode_id
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: mode of inclusion rule
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: inclusion_rule_mask
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: inclusion rule bit mask
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: person_count
+            type: float
+            primary_key: no
+            nullable: no
+            min_cell_count: yes
+            empty_is_na: yes
+            description: person count following rule application
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+      cohort_inc_stats:
+        columns:
+          - name: database_id
+            type: varchar
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: database identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: cohort_id
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: cohort id
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: rule_sequence
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: inclusion rule sequence used to determine rule
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: mode_id
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: mode of inclusion rule
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: person_count
+            type: float
+            primary_key: no
+            nullable: no
+            min_cell_count: yes
+            empty_is_na: yes
+            description: person count following rule application
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: gain_count
+            type: float
+            primary_key: no
+            nullable: no
+            min_cell_count: yes
+            empty_is_na: yes
+            description: number of people gained from rule
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: person_total
+            type: float
+            primary_key: no
+            nullable: no
+            min_cell_count: yes
+            empty_is_na: yes
+            description: person total
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+      cohort_summary_stats:
+        columns:
+          - name: database_id
+            type: varchar
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: database identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: cohort_id
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: cohort id
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: mode_id
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: mode identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: base_count
+            type: float
+            primary_key: no
+            nullable: no
+            min_cell_count: yes
+            empty_is_na: yes
+            description: base count of cohort
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: final_count
+            type: float
+            primary_key: no
+            nullable: no
+            min_cell_count: yes
+            empty_is_na: yes
+            description: final count after rules applied
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+      concept:
+        columns:
+          - name: concept_id
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: concept id
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'No'
+          - name: concept_name
+            type: varchar(255)
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: concept name
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'No'
+          - name: domain_id
+            type: varchar(20)
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: concept domain id
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'No'
+          - name: vocabulary_id
+            type: varchar(50)
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: vocabulary concept id
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'No'
+          - name: concept_class_id
+            type: varchar(20)
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: concept class identifier
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'No'
+          - name: standard_concept
+            type: varchar(1)
+            primary_key: no
+            nullable: yes
+            min_cell_count: no
+            empty_is_na: yes
+            description: is a standard concept?
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'No'
+          - name: concept_code
+            type: varchar(255)
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: concept source code
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'No'
+          - name: valid_start_date
+            type: Date
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: period of validity start
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'No'
+          - name: valid_end_date
+            type: Date
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: period of validity end
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'No'
+          - name: invalid_reason
+            type: varchar
+            primary_key: no
+            nullable: yes
+            min_cell_count: no
+            empty_is_na: yes
+            description: reason concept is no longer valid
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'No'
+      concept_ancestor:
+        columns:
+          - name: ancestor_concept_id
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: ancestor concept id
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'No'
+          - name: descendant_concept_id
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: descendant concept id
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'No'
+          - name: min_levels_of_separation
+            type: int
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: minimum levels of separation in heirarchy
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'No'
+          - name: max_levels_of_separation
+            type: int
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: maximum level of separation in heirarchy
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'No'
+      concept_relationship:
+        columns:
+          - name: concept_id_1
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: concept identifier 1
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'No'
+          - name: concept_id_2
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: concept identifier 2
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'No'
+          - name: relationship_id
+            type: varchar(20)
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: relationship identifier
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'No'
+          - name: valid_start_date
+            type: Date
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: period of validity start
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'No'
+          - name: valid_end_date
+            type: Date
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: period of validity end
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'No'
+          - name: invalid_reason
+            type: varchar(1)
+            primary_key: no
+            nullable: yes
+            min_cell_count: no
+            empty_is_na: yes
+            description: reason relationship is no longer valid
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'No'
+      concept_sets:
+        columns:
+          - name: cohort_id
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: concept id
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: concept_set_id
+            type: int
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: concept set identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: concept_set_sql
+            type: varchar
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: concept set sql
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: concept_set_name
+            type: varchar(255)
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: concept set name
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: concept_set_expression
+            type: varchar
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: concept set expression
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+      concept_synonym:
+        columns:
+          - name: concept_id
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: concept id
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'No'
+          - name: concept_synonym_name
+            type: varchar
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: concept synonym name
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'No'
+          - name: language_concept_id
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: lanague id
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'No'
+      database:
+        columns:
+          - name: database_id
+            type: varchar
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: database identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: database_name
+            type: varchar
+            primary_key: no
+            nullable: yes
+            min_cell_count: no
+            empty_is_na: yes
+            description: cdm name
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: description
+            type: varchar
+            primary_key: no
+            nullable: yes
+            min_cell_count: no
+            empty_is_na: yes
+            description: description of cdm
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: is_meta_analysis
+            type: varchar(1)
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: is meta analysis?
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: vocabulary_version
+            type: varchar
+            primary_key: no
+            nullable: yes
+            min_cell_count: no
+            empty_is_na: yes
+            description: vocabulary version
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: vocabulary_version_cdm
+            type: varchar
+            primary_key: no
+            nullable: yes
+            min_cell_count: no
+            empty_is_na: yes
+            description: vocabulary_version_cdm
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+      domain:
+        columns:
+          - name: domain_id
+            type: varchar(20)
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: domain identifier
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'Yes'
+          - name: domain_name
+            type: varchar(255)
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: concept domain name
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'Yes'
+          - name: domain_concept_id
+            type: bigint
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: domain concept identifier in concept table
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'Yes'
+      incidence_rate:
+        columns:
+          - name: cohort_count
+            type: float
+            primary_key: no
+            nullable: no
+            min_cell_count: yes
+            empty_is_na: yes
+            description: total count in cohort
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: person_years
+            type: float
+            primary_key: no
+            nullable: no
+            min_cell_count: yes
+            empty_is_na: yes
+            description: sum of total person years
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: gender
+            type: varchar
+            primary_key: no
+            nullable: yes
+            min_cell_count: no
+            empty_is_na: no
+            description: gender grouping
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: age_group
+            type: varchar
+            primary_key: no
+            nullable: yes
+            min_cell_count: no
+            empty_is_na: no
+            description: age grouping
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: calendar_year
+            type: varchar(4)
+            primary_key: no
+            nullable: yes
+            min_cell_count: no
+            empty_is_na: no
+            description: calendar year in cohort
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: incidence_rate
+            type: float
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: incidence rate computed
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: cohort_id
+            type: bigint
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: cohort identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: database_id
+            type: varchar
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: database identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+      included_source_concept:
+        columns:
+          - name: database_id
+            type: varchar
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: database identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: cohort_id
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: cohort id
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: concept_set_id
+            type: int
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: concept set identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: concept_id
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: concept identifier 1
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: source_concept_id
+            type: bigint
+            primary_key: yes
+            nullable: yes
+            min_cell_count: no
+            empty_is_na: no
+            description: source concept id
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: concept_subjects
+            type: float
+            primary_key: no
+            nullable: no
+            min_cell_count: yes
+            empty_is_na: yes
+            description: subjects with concept
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: concept_count
+            type: float
+            primary_key: no
+            nullable: no
+            min_cell_count: yes
+            empty_is_na: yes
+            description: total count of concept
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+      index_event_breakdown:
+        columns:
+          - name: concept_id
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: concept identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: cohort_start_year
+            type: int
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: calendar year of cohort start date
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: concept_count
+            type: float
+            primary_key: no
+            nullable: no
+            min_cell_count: yes
+            empty_is_na: yes
+            description: number of concept occurences
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: subject_count
+            type: float
+            primary_key: no
+            nullable: no
+            min_cell_count: yes
+            empty_is_na: yes
+            description: number of distinct people
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: cohort_id
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: cohort identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: database_id
+            type: varchar
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: database identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: domain_field
+            type: varchar
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: domain identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: domain_table
+            type: varchar
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: domain table
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+      metadata:
+        columns:
+          - name: database_id
+            type: varchar
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: database identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: start_time
+            type: varchar
+            primary_key: yes
+            nullable: yes
+            min_cell_count: no
+            empty_is_na: yes
+            description: when run started
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: variable_field
+            type: varchar
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: variable name
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: value_field
+            type: varchar
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: variable value
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+      orphan_concept:
+        columns:
+          - name: cohort_id
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: cohort identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: concept_set_id
+            type: int
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: concept set identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: database_id
+            type: varchar
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: database identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: concept_id
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: concept identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: concept_count
+            type: float
+            primary_key: no
+            nullable: no
+            min_cell_count: yes
+            empty_is_na: yes
+            description: number of concept occurences
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: concept_subjects
+            type: float
+            primary_key: no
+            nullable: no
+            min_cell_count: yes
+            empty_is_na: yes
+            description: number of distinct people
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+      relationship:
+        columns:
+          - name: relationship_id
+            type: varchar(20)
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: relationship identifier
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'Yes'
+          - name: relationship_name
+            type: varchar(255)
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: relationship name
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'Yes'
+          - name: is_hierarchical
+            type: varchar(1)
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: is heirarchical relationship?
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'Yes'
+          - name: defines_ancestry
+            type: varchar(1)
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: defines ancestory
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'Yes'
+          - name: reverse_relationship_id
+            type: varchar(20)
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: reverse relationship concept id
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'Yes'
+          - name: relationship_concept_id
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: relationship concept identifier in concept table
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'Yes'
+      resolved_concepts:
+        columns:
+          - name: cohort_id
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: cohort identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: concept_set_id
+            type: int
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: concept set identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: concept_id
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: concept identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: database_id
+            type: varchar
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: database identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+      temporal_analysis_ref:
+        columns:
+          - name: analysis_id
+            type: int
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: temporal analysis identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: analysis_name
+            type: varchar
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: name of temporal analysis
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: domain_id
+            type: varchar(20)
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: domain identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: is_binary
+            type: varchar(1)
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: is binary or continuous measure (proportion or average)
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: missing_means_zero
+            type: varchar(1)
+            primary_key: no
+            nullable: yes
+            min_cell_count: no
+            empty_is_na: yes
+            description: missing means no count
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+      temporal_covariate_ref:
+        columns:
+          - name: covariate_id
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: covariate identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: covariate_name
+            type: varchar
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: name of covariate
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: analysis_id
+            type: int
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: temporal analysis identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: concept_id
+            type: bigint
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: concept identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: value_as_concept_id
+            type: bigint
+            primary_key: no
+            nullable: yes
+            min_cell_count: no
+            empty_is_na: yes
+            description: maps to a concept id for categorical variables (where present)
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+      temporal_covariate_value:
+        columns:
+          - name: cohort_id
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: cohort identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: time_id
+            type: int
+            primary_key: yes
+            nullable: yes
+            min_cell_count: no
+            empty_is_na: yes
+            description: time identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: covariate_id
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: covariate identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: sum_value
+            type: float
+            primary_key: no
+            nullable: no
+            min_cell_count: yes
+            empty_is_na: yes
+            description: sum value
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: mean
+            type: float
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: mean
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: sd
+            type: float
+            primary_key: no
+            nullable: yes
+            min_cell_count: no
+            empty_is_na: yes
+            description: standard deviation
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: database_id
+            type: varchar
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: database identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+      temporal_covariate_value_dist:
+        columns:
+          - name: cohort_id
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: cohort identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: time_id
+            type: int
+            primary_key: yes
+            nullable: yes
+            min_cell_count: no
+            empty_is_na: yes
+            description: time identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: covariate_id
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: covariate identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: count_value
+            type: float
+            primary_key: no
+            nullable: no
+            min_cell_count: yes
+            empty_is_na: yes
+            description: count
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: min_value
+            type: float
+            primary_key: no
+            nullable: no
+            min_cell_count: yes
+            empty_is_na: yes
+            description: minimum value
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: max_value
+            type: float
+            primary_key: no
+            nullable: no
+            min_cell_count: yes
+            empty_is_na: yes
+            description: maximum value
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: mean
+            type: float
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: mean value
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: sd
+            type: float
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: standard deviation
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: median_value
+            type: float
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: median (value at 50%)
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: p_10_value
+            type: float
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: value at 10%
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: p_25_value
+            type: float
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: value at 25%
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: p_75_value
+            type: float
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: value at 75%
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: p_90_value
+            type: float
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: value at 90%
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: database_id
+            type: varchar
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: database identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+      temporal_time_ref:
+        columns:
+          - name: time_id
+            type: int
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: time identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: start_day
+            type: float
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: start day
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: end_day
+            type: float
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: end day
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+      time_series:
+        columns:
+          - name: cohort_id
+            type: bigint
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: cohort identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: database_id
+            type: varchar
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: database identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: period_begin
+            type: Date
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: peroid start date
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: period_end
+            type: Date
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: perioid end date
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: series_type
+            type: varchar
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: time series type
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: calendar_interval
+            type: varchar
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: calendar interval
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: gender
+            type: varchar
+            primary_key: no
+            nullable: yes
+            min_cell_count: no
+            empty_is_na: yes
+            description: gender grouping
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: age_group
+            type: varchar
+            primary_key: no
+            nullable: yes
+            min_cell_count: no
+            empty_is_na: yes
+            description: age grouping
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: records
+            type: bigint
+            primary_key: no
+            nullable: no
+            min_cell_count: yes
+            empty_is_na: yes
+            description: record count
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: subjects
+            type: bigint
+            primary_key: no
+            nullable: no
+            min_cell_count: yes
+            empty_is_na: yes
+            description: distinct person count
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: person_days
+            type: bigint
+            primary_key: no
+            nullable: no
+            min_cell_count: yes
+            empty_is_na: yes
+            description: total person time in days
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: person_days_in
+            type: bigint
+            primary_key: no
+            nullable: no
+            min_cell_count: yes
+            empty_is_na: yes
+            description: total person time in days
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: records_start
+            type: bigint
+            primary_key: no
+            nullable: yes
+            min_cell_count: yes
+            empty_is_na: no
+            description: records at start
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: subjects_start
+            type: bigint
+            primary_key: no
+            nullable: yes
+            min_cell_count: yes
+            empty_is_na: no
+            description: subject count at start
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: subjects_start_in
+            type: bigint
+            primary_key: no
+            nullable: yes
+            min_cell_count: yes
+            empty_is_na: no
+            description: subject out at start
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: records_end
+            type: bigint
+            primary_key: no
+            nullable: yes
+            min_cell_count: yes
+            empty_is_na: no
+            description: records end
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: subjects_end
+            type: bigint
+            primary_key: no
+            nullable: yes
+            min_cell_count: yes
+            empty_is_na: no
+            description: subjects end
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: subjects_end_in
+            type: bigint
+            primary_key: no
+            nullable: yes
+            min_cell_count: yes
+            empty_is_na: no
+            description: subjects end in
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+      visit_context:
+        columns:
+          - name: cohort_id
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: cohort identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: visit_concept_id
+            type: bigint
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: visit concept identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: visit_context
+            type: varchar
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: name of visit context
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: subjects
+            type: float
+            primary_key: no
+            nullable: no
+            min_cell_count: yes
+            empty_is_na: yes
+            description: number of subjects
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+          - name: database_id
+            type: varchar
+            primary_key: yes
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: database identifier
+            is_vocabulary_table: 'No'
+            never_incremental: 'No'
+      vocabulary:
+        columns:
+          - name: vocabulary_id
+            type: varchar(50)
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: vocabulary identifier
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'No'
+          - name: vocabulary_name
+            type: varchar(255)
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: vocabulary name
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'No'
+          - name: vocabulary_reference
+            type: varchar
+            primary_key: no
+            nullable: yes
+            min_cell_count: no
+            empty_is_na: yes
+            description: vocabulary reference
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'No'
+          - name: vocabulary_version
+            type: varchar
+            primary_key: no
+            nullable: yes
+            min_cell_count: no
+            empty_is_na: yes
+            description: vocabulary version
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'No'
+          - name: vocabulary_concept_id
+            type: bigint
+            primary_key: no
+            nullable: no
+            min_cell_count: no
+            empty_is_na: yes
+            description: vocabulary concept identifier
+            is_vocabulary_table: 'Yes'
+            never_incremental: 'No'
+    # Table keys are unprefixed; the namespace supplies the cd_ prefix so the
+    # tables are created as cd_cohort, cd_concept, etc. Keys must match the CSV
+    # file names produced by the exporter.
+    prefix: "cd_"
+

@@ -31,6 +31,26 @@ Changes:
    - This lets users spot temporal shifts in index event codes, for example a deprecated HCPCS code causing a drop in cohort incidence
    - Existing results schemas are upgraded by `Migration_8-v4_0_0_index_event_breakdown_cohort_start_year.sql`, which backfills prior rows with `-1` (year not recorded)
 
+4. Results data model is now defined in YAML and uploads are validated:
+
+   - `resultsDataModelSpecification.csv` is replaced by `resultsDataModelSpecification.yaml` in the namespaced format shared across HADES packages. `getResultsDataModelSpecifications()` loads it via `ResultModelManager::loadResultsDataModelSpecifications()`
+   - The CohortDiagnostics specific `is_vocabulary_table` and `never_incremental` flags are carried through the YAML, so vocabulary table detection and incremental behaviour are unchanged
+   - Uploads now use the ResultModelManager upload ledger: a file whose checksum is already recorded as complete is not re-inserted, and the row count inserted for each file is validated against the export manifest
+   - Upload failures are reported per file, so one bad file no longer prevents the remainder of a study's results from loading
+   - `ResultModelManager (>= 1.0.0)` is now required
+
+5. **Breaking change: result tables are now prefixed.** The results data model follows the
+   HADES naming convention where the namespace supplies the table prefix:
+
+   - Table keys in the YAML are unprefixed (`cohort`, `concept`, `time_series`) and the
+     namespace prefix `cd_` is applied when the tables are created, so the physical tables
+     are `cd_cohort`, `cd_concept`, `cd_time_series` and so on
+   - This lets CohortDiagnostics share a results schema with other HADES packages
+   - Existing results schemas must be migrated with the `Migration_9-*` scripts, or recreated
+     and the results re-uploaded. `uploadResults()` refuses to write into a schema that has
+     not been migrated, rather than silently creating a mixed schema
+
+
 CohortDiagnostics 3.4.2
 =======================
 
