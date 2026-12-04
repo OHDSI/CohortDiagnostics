@@ -1,6 +1,6 @@
 {DEFAULT @migration = migration}
-{DEFAULT @cohort_overlap = cohort_overlap}
-{DEFAULT @cohort_relationships = cohort_relationships}
+{DEFAULT @cohort_overlap = cd_cohort_overlap}
+{DEFAULT @cohort_relationships = cd_cohort_relationships}
 {DEFAULT @table_prefix = ''}
 
 DROP TABLE IF EXISTS @database_schema.@table_prefix@cohort_overlap;

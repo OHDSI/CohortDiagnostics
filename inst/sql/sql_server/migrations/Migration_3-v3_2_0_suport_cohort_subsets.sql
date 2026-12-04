@@ -1,7 +1,7 @@
 -- changes incidence_rate.person_years from bigint to float
 {DEFAULT @migration = migration}
-{DEFAULT @cohort = cohort}
-{DEFAULT @subset_definition = subset_definition}
+{DEFAULT @cohort = cd_cohort}
+{DEFAULT @subset_definition = cd_subset_definition}
 {DEFAULT @table_prefix = ''}
 
 CREATE TABLE @database_schema.@table_prefix@subset_definition (

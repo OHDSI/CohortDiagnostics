@@ -1,6 +1,6 @@
 -- changes cohort name to be a varchar max due to subset cohorts
 {DEFAULT @migration = migration}
-{DEFAULT @cohort = cohort}
+{DEFAULT @cohort = cd_cohort}
 {DEFAULT @table_prefix = ''}
 
 ALTER TABLE @database_schema.@table_prefix@cohort RENAME TO _cohort_old;

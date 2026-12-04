@@ -1663,7 +1663,8 @@ namespace:
             description: vocabulary concept identifier
             is_vocabulary_table: 'Yes'
             never_incremental: 'No'
-    # Tables are unprefixed in CreateResultsDataModel.sql, so the namespace
-    # prefix is empty to avoid double-prefixing.
-    prefix: ""
+    # Table keys are unprefixed; the namespace supplies the cd_ prefix so the
+    # tables are created as cd_cohort, cd_concept, etc. Keys must match the CSV
+    # file names produced by the exporter.
+    prefix: "cd_"
 

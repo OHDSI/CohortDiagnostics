@@ -17,7 +17,7 @@
 -- versions are preserved and backfilled with -1, meaning "year not recorded".
 
 {DEFAULT @migration = migration}
-{DEFAULT @index_event_breakdown = index_event_breakdown}
+{DEFAULT @index_event_breakdown = cd_index_event_breakdown}
 {DEFAULT @table_prefix = ''}
 
 -- Rename the existing table so its rows can be copied across
